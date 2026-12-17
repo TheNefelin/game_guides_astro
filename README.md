@@ -144,7 +144,7 @@ Agregar `http://localhost:4321` como **Authorized JavaScript origin**. NO se nec
 
 | Variable | Ámbito | Descripción |
 |----------|--------|-------------|
-| `PUBLIC_GOOGLE_CLIENT_ID` | Público (cliente) | Client ID de Google OAuth — mismo valor que en backend |
+| `GOOGLE_CLIENT_ID` | Público (cliente) | Client ID de Google OAuth — mismo valor que en backend |
 | `API_URL` | Privado (SSR) | URL base de la API FastAPI — ej: `http://127.0.0.1:8000/api` |
 
 Las variables sin `PUBLIC_` prefix solo existen en el servidor SSR, nunca llegan al cliente.
@@ -172,7 +172,7 @@ await loadGoogleScript();
 
 // Inicia popup
 const client = google.accounts.oauth2.initTokenClient({
-  client_id: import.meta.env.PUBLIC_GOOGLE_CLIENT_ID,
+  client_id: import.meta.env.GOOGLE_CLIENT_ID,
   scope: 'openid email profile',
   callback: async (response) => {
     // Envía access_token al proxy universal (no directo a FastAPI)

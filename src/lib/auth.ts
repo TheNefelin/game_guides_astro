@@ -87,7 +87,7 @@ export async function loginWithGoogle(): Promise<void> {
 
   return new Promise((resolve, reject) => {
     const client = google.accounts.oauth2.initTokenClient({
-      client_id: import.meta.env.PUBLIC_GOOGLE_CLIENT_ID,
+      client_id: import.meta.env.GOOGLE_CLIENT_ID,
       scope: 'openid email profile',
       callback: async (response) => {
         if (response.error) {
